@@ -1,5 +1,6 @@
 import "server-only";
 import { ScipioText, ScipioTextProps } from "./react";
+import { obfuscateText, ObfuscateOptions, ObfuscateResult } from "./core";
 
 export interface ScipioConfig {
   secretKey: string | undefined;
@@ -30,4 +31,20 @@ export class Scipio {
       return ScipioText({ ...props, secretKey: this.secretKey });
     };
   }
+
+  /**
+   * Pure algorithmic obfuscation method.
+   */
+  public obfuscate(
+    content: string,
+    options?: Omit<ObfuscateOptions, "secretKey">,
+  ): ObfuscateResult {
+    return obfuscateText(content, {
+      ...options,
+      secretKey: this.secretKey,
+    });
+  }
 }
+
+export { obfuscateText, ScipioText };
+export type { ScipioTextProps, ObfuscateOptions, ObfuscateResult };
