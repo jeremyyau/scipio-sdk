@@ -74,6 +74,39 @@ The `<scipio.Text />` component accepts the following configurations:
 
 ## 📐 Architecture / How it Works
 
+```mermaid
+flowchart LR
+    subgraph RSC["Server-Side Rendering (React Server Component)"]
+        direction TB
+        IN["Raw Premium Text\n+ secretKey + 30s Time Window"]
+        SEED["HMAC-SHA256 (LyokoToken)\nDeterministic Seed"]
+        SEG["Intl.Segmenter\n(CJK / Emoji / Word Tokenization)"]
+        SHUF["Markov Decoy Injection\n+ Mulberry32 Fisher-Yates Shuffle"]
+        HTML["Declarative HTML Output\n(CSS order: X + Invisible Decoys / Zero JS)"]
+
+        IN --> SEED
+        IN --> SEG
+        SEED --> SHUF
+        SEG --> SHUF
+        SHUF --> HTML
+    end
+
+    subgraph BROWSER["Legitimate Browser & Googlebot"]
+        CSS["Native CSS Flexbox / Grid Layout Engine"]
+        OK["Legible Visual Sentences\n(Zero Hydration Overhead / 100% SEO)"]
+        CSS --> OK
+    end
+
+    subgraph SCRAPER["Automated Scraper / LLM Harvester"]
+        RAW["Raw HTML DOM & Static NLP Parser"]
+        POISON["Scrambled Tokens + Honeypot-Poisoned Data\n(Near-Zero ROI)"]
+        RAW --> POISON
+    end
+
+    HTML -- "Zero JS / Zero Keys Shipped" --> CSS
+    HTML -- "Direct HTML Scrape" --> RAW
+```
+
 1. **Server-Side Rendering**: A deterministic Numeric Seed is generated using an HMAC-SHA256 hash (`LyokoToken`) computed against the server time (30s window) and your `secretKey`.
 2. **Text Segmentation**: Content is segmented via `Intl.Segmenter`.
 3. **Decoy Injection & Shuffling**: Contextual decoy segments are generated from the source code and concatenated. The combined array is randomized via a Mulberry32 PRNG and Fisher-Yates Shuffle.
