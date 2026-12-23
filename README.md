@@ -10,7 +10,8 @@ The **SCIPIO Protocol (Sovereignty Pre-emption & Isomorphic Obfuscation)** is a 
 
 Traditional web-scraping defenses (e.g., JavaScript obfuscation, dynamic web fonts) suffer from a fundamental architectural flaw: decryption logic and secret seeds must migrate to the client, leaving them vulnerable to reverse engineering. SCIPIO completely divorces the decryption engine from the client browser by utilizing native browser CSS layout engines (Flexbox/Grid) for visual re-ordering, making scraper Developer Experience (DX) and ROI collapse to near-zero.
 
-The whitepaper is available on Zenodo: https://zenodo.org/records/24890511
+- **Live Interactive Demo & Licensing:** https://scipio.kwokyingfai.com
+- **Technical Whitepaper (Zenodo):** https://zenodo.org/records/24890511
 
 ---
 
@@ -112,8 +113,15 @@ flowchart LR
 3. **Decoy Injection & Shuffling**: Contextual decoy segments are generated from the source code and concatenated. The combined array is randomized via a Mulberry32 PRNG and Fisher-Yates Shuffle.
 4. **Declarative Output**: The server outputs `<span style="order: X">` for real text and invisible absolute bounds for decoys. Browsers visually restack them into legible sentences instantly, while raw HTML source dumps appear incomprehensible to crawlers.
 
-## 📄 License & Intellectual Property
+## 📄 Dual Licensing & Commercial Use
 
-For cryptographic threat model proofs and theoretical implementation details, please refer to the project's Whitepaper declaration: **Project SCIPIO Protocol**.
+**SCIPIO SDK** is dual-licensed:
+
+- **Open Source (`GPL-3.0-only`):** Free for open-source projects, academic research, and personal sites complying with the GNU General Public License v3.0. See [LICENSE](./LICENSE) for details.
+- **Commercial License (Proprietary / Closed-Source):** If you deploy `scipio-sdk` in a closed-source commercial website, paywalled publication, or proprietary platform without GPL-3.0 copyleft obligations, a Commercial License is required.
+  - Pricing & Licensing Tiers: https://scipio.kwokyingfai.com/#pricing
+  - Commercial / Enterprise Inquiries: `jeremyyau@kwokyingfai.com`
+
+For cryptographic threat model proofs and theoretical implementation details, refer to the whitepaper on Zenodo: https://zenodo.org/records/24890511.
 
 Copyright © 2026 Jeremy Yau. All rights reserved.
