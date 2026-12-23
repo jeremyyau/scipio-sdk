@@ -288,10 +288,11 @@ export default function Page() {
             </div>
 
             <div className="case-callout">
-              <strong>Production Proven:</strong> Designed and battle-tested for
-              high-volume serialized fiction and CJK publishing workloads
-              (Penana), where anti-scraping must protect thousands of chapters
-              without hurting search rankings or mobile reader performance.
+              <strong>Engineered for Real Publishing Workloads:</strong> Designed
+              for high-volume serialized fiction and CJK publishing platforms
+              (built during the Next.js migration architecture of Penana),
+              where anti-scraping must protect thousands of chapters without
+              hurting search rankings or mobile reader performance.
             </div>
           </div>
         </section>
