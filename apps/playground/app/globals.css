@@ -329,6 +329,7 @@ pre {
   color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -351,7 +352,7 @@ pre {
 
 .demo-textarea {
   width: 100%;
-  min-height: 76px;
+  min-height: 98px;
   resize: vertical;
   background: var(--bg-code);
   border: 1px solid var(--border-strong);
@@ -423,6 +424,7 @@ pre {
 
 .card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;

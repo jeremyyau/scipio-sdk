@@ -296,7 +296,7 @@ export function ScipioComparator({
             <strong style={{ fontSize: "0.94rem", color: "#fecdd3" }}>
               Scraper / LLM Harvester View
             </strong>
-            <div style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
+            <div style={{ display: "flex", gap: "0.4rem", alignItems: "center", flexShrink: 0 }}>
               <button
                 type="button"
                 className={`seg-btn ${scraperTab === "text" ? "active" : ""}`}
